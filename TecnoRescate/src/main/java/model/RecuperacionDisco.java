@@ -5,16 +5,10 @@ public class RecuperacionDisco extends OrdenRecuperacion implements Resumible {
     private int gigabytes;
     private String prioridad;
 
-    public RecuperacionDisco(String codigo, String descripcion, int cantidadEquipos, String estado, Solicitante solicitante, int gigabytes, String prioridad) {
-        super(codigo, descripcion, cantidadEquipos, estado, solicitante);
-        this.gigabytes = gigabytes;
-        this.prioridad = prioridad;
-    }
-
-    public RecuperacionDisco() {
-        super();
-        this.gigabytes = 0;
-        this.prioridad = "No info";
+    public RecuperacionDisco(String codigo, String descripcion, int cantidadEquipos, Solicitante solicitante, int gigabytes, String prioridad) {
+        super(codigo, descripcion, cantidadEquipos, solicitante);
+        setGigabytes(gigabytes);
+        setPrioridad(prioridad);
     }
 
     public int getGigabytes() {
@@ -22,6 +16,9 @@ public class RecuperacionDisco extends OrdenRecuperacion implements Resumible {
     }
 
     public void setGigabytes(int gigabytes) {
+        if (gigabytes < 1 || gigabytes > 500) {
+            throw new IllegalArgumentException("Los gigabyes deben ser entre 1 y 500");
+        }
         this.gigabytes = gigabytes;
     }
 
@@ -30,18 +27,21 @@ public class RecuperacionDisco extends OrdenRecuperacion implements Resumible {
     }
 
     public void setPrioridad(String prioridad) {
+        if (prioridad == null ||
+                (!prioridad.equalsIgnoreCase("normal")
+                && !prioridad.equalsIgnoreCase("urgente") )) {
+            throw new IllegalArgumentException("La prioridad debe ser normal o urgente");
+        }
         this.prioridad = prioridad;
     }
 
     @Override
     public double calcularValor() {
         double tarifa = 0;
-        if (gigabytes > 100) {
-            tarifa = 150;
-            prioridad = "Urgente";
-        } else {
+        if (prioridad.equalsIgnoreCase("normal")) {
             tarifa = 50;
-            prioridad = "Normal";
+        } else {
+            tarifa = 150;
         }
         return getCantidadEquipos()*gigabytes*tarifa;
     }

@@ -7,30 +7,20 @@ public class Solicitante {
 
 
     public Solicitante(String codigo, String nombre, String correo) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.correo = correo;
+        setCodigo(codigo);
+        setNombre(nombre);
+        setCorreo(correo);
     }
 
-    public Solicitante() {
-        this.codigo = "NO INFO";
-        this.nombre = "NO INFO";
-        this.correo = "NO INFO";
-    }
 
     public String getCodigo() {
         return codigo;
     }
 
     public void setCodigo(String codigo) {
-        if (codigo == null) {
-            throw new IllegalArgumentException("No puede estar vacio");
-        }  else if (codigo.length() != 8) {
-            throw new IllegalArgumentException("No puede ser menor o mayor a 8");
-        } else if (!codigo.startsWith("ENT-")) {
-            throw new IllegalArgumentException("Tiene que empezar con ENT-");
-        } else if (!codigo.matches("ENT-[0-9]{4}")) {
-            throw new IllegalArgumentException("Tiene que tener 4 nuemeros");
+        if (codigo == null || !codigo.matches("ENT-[0-9]{4}")) {
+            throw new IllegalArgumentException(
+                    "El codigo debe tener el formato ENT-0001");
         }
         this.codigo = codigo;
     }
@@ -40,6 +30,9 @@ public class Solicitante {
     }
 
     public void setNombre(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("No puede estar vacio");
+        }
         this.nombre = nombre;
     }
 
@@ -48,6 +41,12 @@ public class Solicitante {
     }
 
     public void setCorreo(String correo) {
+        if (correo == null || correo.trim().isEmpty()) {
+            throw new IllegalArgumentException("El correo no puede estar vacio");
+        }
+        if (!correo.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) { // esto permite que antes o despues siempre permita letras u numeros pero demostrando de que requiere de @ y . en el correo
+            throw new IllegalArgumentException("El correo es invalido");
+        }
         this.correo = correo;
     }
 

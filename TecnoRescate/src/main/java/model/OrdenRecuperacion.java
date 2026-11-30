@@ -8,34 +8,25 @@ public abstract class OrdenRecuperacion {
     private String estado;
     private Solicitante solicitante;
 
-    public OrdenRecuperacion(String codigo, String descripcion, int cantidadEquipos, String estado, Solicitante solicitante) {
-        this.codigo = codigo;
-        this.descripcion = descripcion;
-        this.cantidadEquipos = cantidadEquipos;
-        this.estado = estado;
-        this.solicitante = solicitante;
+    public OrdenRecuperacion(String codigo, String descripcion, int cantidadEquipos, Solicitante solicitante) {
+        setCodigo(codigo);
+        setDescripcion(descripcion);
+        setCantidadEquipos(cantidadEquipos);
+        setSolicitante(solicitante);
+        this.estado = "Pendiente";
+
     }
 
-    public OrdenRecuperacion() {
-        this.codigo = "NO Info";
-        this.descripcion = "NO info";
-        this.cantidadEquipos = 0;
-        this.estado = "NO Info";
-    }
 
     public String getCodigo() {
         return codigo;
     }
 
     public void setCodigo(String codigo) {
-        if (codigo == null) {
+        if (codigo == null || codigo.trim().isEmpty()) {
             throw new IllegalArgumentException("No puede estar vacio");
-        }  else if (codigo.length() != 8) {
-            throw new IllegalArgumentException("No puede ser menor o mayor a 8");
-        } else if (!codigo.startsWith("REC-")) {
-            throw new IllegalArgumentException("Tiene que empezar con REC-");
-        } else if (!codigo.matches("REC-[0-9]{4}")) {
-            throw new IllegalArgumentException("Tiene que tener 4 nuemeros");
+        }  else if (!codigo.matches("REC-[0-9]{4}")) {
+            throw new IllegalArgumentException("Tiene que tener formato REC-[numeros], ejemplo: REC-0001");
         }
         this.codigo = codigo;
     }
@@ -45,6 +36,9 @@ public abstract class OrdenRecuperacion {
     }
 
     public void setDescripcion(String descripcion) {
+        if (descripcion == null || descripcion.trim().isEmpty()) {
+            throw new IllegalArgumentException("La Descripcion no puede estar vacia");
+        }
         this.descripcion = descripcion;
     }
 
@@ -53,6 +47,9 @@ public abstract class OrdenRecuperacion {
     }
 
     public void setCantidadEquipos(int cantidadEquipos) {
+        if (cantidadEquipos < 1 || cantidadEquipos > 100) {
+            throw new IllegalArgumentException("La cantidad de equipo debe estar entre 1 e 100");
+        }
         this.cantidadEquipos = cantidadEquipos;
     }
 
@@ -61,6 +58,11 @@ public abstract class OrdenRecuperacion {
     }
 
     public void setEstado(String estado) {
+        if (estado == null ||estado.trim().isEmpty()) {
+            throw new IllegalArgumentException("No puede estar vacio");
+        } else if (!estado.equals("Pendiente") && !estado.equals("En proceso") && !estado.equals("Finalizada")) {
+            throw new IllegalArgumentException("Estado Invalido");
+        }
         this.estado = estado;
     }
 
@@ -69,6 +71,9 @@ public abstract class OrdenRecuperacion {
     }
 
     public void setSolicitante(Solicitante solicitante) {
+        if (solicitante == null) {
+            throw new IllegalArgumentException("Debe existir un solicitante");
+        }
         this.solicitante = solicitante;
     }
 

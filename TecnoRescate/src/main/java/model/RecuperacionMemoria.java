@@ -5,16 +5,10 @@ public class RecuperacionMemoria extends OrdenRecuperacion implements Resumible 
     private String medio;
     private String entrega;
 
-    public RecuperacionMemoria(String codigo, String descripcion, int cantidadEquipos, String estado, Solicitante solicitante, String medio, String entrega) {
-        super(codigo, descripcion, cantidadEquipos, estado, solicitante);
-        this.medio = medio;
-        this.entrega = entrega;
-    }
-
-    public RecuperacionMemoria() {
-        super();
-        this.medio = "NO INFO";
-        this.entrega= "NO INFO";
+    public RecuperacionMemoria(String codigo, String descripcion, int cantidadEquipos, Solicitante solicitante, String medio, String entrega) {
+        super(codigo, descripcion, cantidadEquipos, solicitante);
+        setMedio(medio);
+        setEntrega(entrega);
     }
 
     public String getMedio() {
@@ -22,6 +16,10 @@ public class RecuperacionMemoria extends OrdenRecuperacion implements Resumible 
     }
 
     public void setMedio(String medio) {
+        if (medio == null ||
+                (!medio.equalsIgnoreCase("USB") && !medio.equalsIgnoreCase("SD"))) {
+            throw new IllegalArgumentException("Medio no valido, debe ser USB o SD");
+        }
         this.medio = medio;
     }
 
@@ -30,6 +28,9 @@ public class RecuperacionMemoria extends OrdenRecuperacion implements Resumible 
     }
 
     public void setEntrega(String entrega) {
+        if (entrega == null || !entrega.equalsIgnoreCase("digital") && !entrega.equalsIgnoreCase("copia física")) {
+            throw new IllegalArgumentException("Entrega no valido, debe ser digital o copia física");
+        }
         this.entrega = entrega;
     }
 
@@ -37,14 +38,14 @@ public class RecuperacionMemoria extends OrdenRecuperacion implements Resumible 
     public double calcularValor() {
         double tarifa = 0;
         double recargo = 0;
-        if (medio.equals("USB")) {
+        if (medio.equalsIgnoreCase("USB")) {
             tarifa = 2000;
-        } else if (medio.equals("SD")) {
+        } else if (medio.equalsIgnoreCase("SD")) {
             tarifa = 3500;
         }
-        if (entrega.equals("digital")) {
+        if (entrega.equalsIgnoreCase("digital")) {
             recargo = 0;
-        } else if (entrega.equals("fisico")) {
+        } else if (entrega.equalsIgnoreCase("copia física")) {
             recargo = 500;
         }
         return getCantidadEquipos()*(tarifa+recargo);
