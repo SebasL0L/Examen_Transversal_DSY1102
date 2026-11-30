@@ -28,6 +28,15 @@ public abstract class OrdenRecuperacion {
     }
 
     public void setCodigo(String codigo) {
+        if (codigo == null) {
+            throw new IllegalArgumentException("No puede estar vacio");
+        }  else if (codigo.length() != 8) {
+            throw new IllegalArgumentException("No puede ser menor o mayor a 8");
+        } else if (!codigo.startsWith("REC-")) {
+            throw new IllegalArgumentException("Tiene que empezar con REC-");
+        } else if (!codigo.matches("REC-[0-9]{4}")) {
+            throw new IllegalArgumentException("Tiene que tener 4 nuemeros");
+        }
         this.codigo = codigo;
     }
 
@@ -62,4 +71,6 @@ public abstract class OrdenRecuperacion {
     public void setSolicitante(Solicitante solicitante) {
         this.solicitante = solicitante;
     }
+
+    public abstract double calcularValor();
 }
