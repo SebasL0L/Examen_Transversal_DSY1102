@@ -1,7 +1,6 @@
-package dao;
+package cl.duoc.tecnorescate.dao;
 
-import model.OrdenRecuperacion;
-
+import cl.duoc.tecnorescate.model.OrdenRecuperacion;
 import java.sql.SQLException;
 import java.util.List;
 

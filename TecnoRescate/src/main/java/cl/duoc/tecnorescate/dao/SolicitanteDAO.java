@@ -1,6 +1,6 @@
-package dao;
+package cl.duoc.tecnorescate.dao;
 
-import model.Solicitante;
+import cl.duoc.tecnorescate.model.Solicitante;
 
 import java.sql.SQLException;
 import java.util.List;

@@ -1,4 +1,4 @@
-package model;
+package cl.duoc.tecnorescate.model;
 
 public class RecuperacionDisco extends OrdenRecuperacion implements Resumible {
 

@@ -1,4 +1,4 @@
-package model;
+package cl.duoc.tecnorescate.model;
 
 public abstract class OrdenRecuperacion {
 
