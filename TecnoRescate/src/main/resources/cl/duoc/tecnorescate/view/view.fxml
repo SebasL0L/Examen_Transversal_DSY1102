@@ -6,9 +6,36 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="cl.duoc.tecnorescate.controller.OrdenRecuperacionController"
             prefHeight="400.0" prefWidth="600.0">
+    <top>
+        <HBox spacing="10" style="-fx-padding: 10;">
+            <Label text="Buscar:"/>
+            <TextField fx:id="txtBuscar"/>
+            <Label text="Tipo:"/>
+            <ComboBox fx:id="cmbTipo"/>
+        </HBox>
+    </top>
 
-</AnchorPane>
+    <center>
+        <TableView fx:id="tblOrdenes">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Codigo" prefWidth="100"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="170"/>
+                <TableColumn fx:id="colEntidad" text="Entidad" prefWidth="200"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                <TableColumn fx:id="colValor" text="Valor" prefWidth="110"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" style="-fx-padding: 10;">
+            <Button fx:id="btnNuevo" text="Nueva solicitud"/>
+            <Button fx:id="btnEditar" text="Editar"/>
+            <Button fx:id="btnEliminar" text="Eliminar"/>
+        </HBox>
+    </bottom>
+</BorderPane>
