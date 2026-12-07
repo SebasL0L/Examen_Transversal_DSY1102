@@ -1,41 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="cl.duoc.tecnorescate.controller.OrdenRecuperacionController"
-            prefHeight="400.0" prefWidth="600.0">
+            prefHeight="600.0"
+            prefWidth="850.0"
+            styleClass="main-container">
+
     <top>
-        <HBox spacing="10" style="-fx-padding: 10;">
+        <HBox spacing="12"
+              alignment="CENTER_LEFT"
+              styleClass="toolbar">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
             <Label text="Buscar:"/>
-            <TextField fx:id="txtBuscar"/>
+            <TextField fx:id="txtBuscar"
+                       promptText="Código o solicitante"
+                       prefWidth="350"
+                       HBox.hgrow="ALWAYS"/>
             <Label text="Tipo:"/>
-            <ComboBox fx:id="cmbTipo"/>
+            <ComboBox fx:id="cmbTipo"
+                      promptText="Todos"
+                      prefWidth="200"/>
         </HBox>
     </top>
-
     <center>
-        <TableView fx:id="tblOrdenes">
+        <TableView fx:id="tblOrdenes"
+                   columnResizePolicy="CONSTRAINED_RESIZE_POLICY"
+                   placeholder="No hay solicitudes registradas">
+
             <columns>
-                <TableColumn fx:id="colCodigo" text="Codigo" prefWidth="100"/>
-                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="170"/>
-                <TableColumn fx:id="colEntidad" text="Entidad" prefWidth="200"/>
-                <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
-                <TableColumn fx:id="colValor" text="Valor" prefWidth="110"/>
+
+                <TableColumn fx:id="colCodigo"
+                             text="Código"
+                             prefWidth="110"/>
+
+                <TableColumn fx:id="colTipo"
+                             text="Tipo"
+                             prefWidth="170"/>
+
+                <TableColumn fx:id="colEntidad"
+                             text="Solicitante"
+                             prefWidth="200"/>
+
+                <TableColumn fx:id="colEstado"
+                             text="Estado"
+                             prefWidth="110"/>
+
+                <TableColumn fx:id="colValor"
+                             text="Valor"
+                             prefWidth="110"/>
             </columns>
+
+            <BorderPane.margin>
+                <Insets top="5" right="20" bottom="5" left="20"/>
+            </BorderPane.margin>
         </TableView>
     </center>
 
     <bottom>
-        <HBox spacing="10" style="-fx-padding: 10;">
-            <Button fx:id="btnNuevo" text="Nueva solicitud"/>
-            <Button fx:id="btnEditar" text="Editar"/>
-            <Button fx:id="btnEliminar" text="Eliminar"/>
+        <HBox spacing="10"
+              alignment="CENTER_RIGHT"
+              styleClass="footer">
+
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <Button fx:id="btnNuevo"
+                    text="Nueva solicitud"
+                    prefHeight="35"
+                    styleClass="primary-button"/>
+
+            <Button fx:id="btnEditar"
+                    text="Editar"
+                    prefHeight="35"
+                    styleClass="secondary-button"/>
+
+            <Button fx:id="btnEliminar"
+                    text="Eliminar"
+                    prefHeight="35"
+                    styleClass="danger-button"/>
         </HBox>
     </bottom>
 </BorderPane>
