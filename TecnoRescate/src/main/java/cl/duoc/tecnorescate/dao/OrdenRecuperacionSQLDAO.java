@@ -11,7 +11,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OrdenRecuperacionImplementacion implements OrdenRecuperacionDAO {
+public class OrdenRecuperacionSQLDAO implements OrdenRecuperacionDAO {
 
     @Override
     public void insertar(OrdenRecuperacion orden) throws SQLException {

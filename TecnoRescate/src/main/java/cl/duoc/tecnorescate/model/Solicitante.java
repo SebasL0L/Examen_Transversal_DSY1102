@@ -50,4 +50,8 @@ public class Solicitante {
         this.correo = correo;
     }
 
+    @Override
+    public String toString() {
+        return codigo + " - " + nombre;
+    }
 }

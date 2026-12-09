@@ -3,59 +3,32 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="cl.duoc.tecnorescate.controller.OrdenRecuperacionController"
-            prefHeight="600.0"
-            prefWidth="850.0"
-            styleClass="main-container">
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="cl.duoc.tecnorescate.controller.OrdenRecuperacionController"
+            prefHeight="600.0" prefWidth="850.0" styleClass="main-container" stylesheets="@estilos.css">
 
     <top>
-        <HBox spacing="12"
-              alignment="CENTER_LEFT"
-              styleClass="toolbar">
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="toolbar">
             <padding>
                 <Insets top="15" right="20" bottom="15" left="20"/>
             </padding>
             <Label text="Buscar:"/>
-            <TextField fx:id="txtBuscar"
-                       promptText="Código o solicitante"
-                       prefWidth="350"
-                       HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="txtBuscar" promptText="Código o solicitante" prefWidth="350" HBox.hgrow="ALWAYS"/>
             <Label text="Tipo:"/>
-            <ComboBox fx:id="cmbTipo"
-                      promptText="Todos"
-                      prefWidth="200"/>
+            <ComboBox fx:id="cmbTipo" promptText="Todos" prefWidth="200"/>
         </HBox>
     </top>
     <center>
-        <TableView fx:id="tblOrdenes"
-                   columnResizePolicy="CONSTRAINED_RESIZE_POLICY"
-                   placeholder="No hay solicitudes registradas">
-
+        <TableView fx:id="tblOrdenes">
+            <placeholder>
+                <Label text="No hay solicitudes registradas"/>
+            </placeholder>
             <columns>
-
-                <TableColumn fx:id="colCodigo"
-                             text="Código"
-                             prefWidth="110"/>
-
-                <TableColumn fx:id="colTipo"
-                             text="Tipo"
-                             prefWidth="170"/>
-
-                <TableColumn fx:id="colEntidad"
-                             text="Solicitante"
-                             prefWidth="200"/>
-
-                <TableColumn fx:id="colEstado"
-                             text="Estado"
-                             prefWidth="110"/>
-
-                <TableColumn fx:id="colValor"
-                             text="Valor"
-                             prefWidth="110"/>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="110"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="170"/>
+                <TableColumn fx:id="colEntidad" text="Solicitante" prefWidth="200"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+                <TableColumn fx:id="colValor" text="Valor" prefWidth="110"/>
             </columns>
-
             <BorderPane.margin>
                 <Insets top="5" right="20" bottom="5" left="20"/>
             </BorderPane.margin>
@@ -63,28 +36,15 @@
     </center>
 
     <bottom>
-        <HBox spacing="10"
-              alignment="CENTER_RIGHT"
-              styleClass="footer">
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="footer">
 
             <padding>
                 <Insets top="15" right="20" bottom="15" left="20"/>
             </padding>
 
-            <Button fx:id="btnNuevo"
-                    text="Nueva solicitud"
-                    prefHeight="35"
-                    styleClass="primary-button"/>
-
-            <Button fx:id="btnEditar"
-                    text="Editar"
-                    prefHeight="35"
-                    styleClass="secondary-button"/>
-
-            <Button fx:id="btnEliminar"
-                    text="Eliminar"
-                    prefHeight="35"
-                    styleClass="danger-button"/>
+            <Button fx:id="btnNuevo" text="Nueva solicitud" prefHeight="35" styleClass="primary-button"/>
+            <Button fx:id="btnEditar" text="Editar" prefHeight="35" styleClass="secondary-button"/>
+            <Button fx:id="btnEliminar" text="Eliminar" prefHeight="35" styleClass="danger-button"/>
         </HBox>
     </bottom>
 </BorderPane>

@@ -7,7 +7,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SolicitanteImplementacion implements SolicitanteDAO {
+public class SolicitanteSQLDAO implements SolicitanteDAO {
 
     @Override
     public void insertar(Solicitante solicitante) throws SQLException {

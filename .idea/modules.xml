@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/Examen_Transversal_DSY1102.iml" filepath="$PROJECT_DIR$/.idea/Examen_Transversal_DSY1102.iml" />
+      <module fileurl="file://$PROJECT_DIR$/TecnoRescate/tecnorescate.iml" filepath="$PROJECT_DIR$/TecnoRescate/tecnorescate.iml" />
     </modules>
   </component>
 </project>
